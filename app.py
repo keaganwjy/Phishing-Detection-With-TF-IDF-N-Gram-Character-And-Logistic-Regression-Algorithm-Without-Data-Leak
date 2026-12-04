@@ -42,7 +42,11 @@ with st.sidebar:
     c2.metric("Precision", f"{m['precision']:.1%}")
     c1.metric("F1", f"{m['f1']:.3f}")
     c2.metric("Akurasi", f"{m['accuracy']:.1%}")
-    st.caption(f"Model: {META['nama_model']} • ambang batas {META['threshold']:.2f}")
+    st.markdown(
+        f"<div style='font-size:30px; line-height:1.3;'>"
+        f"Model: {META['nama_model']} • ambang batas {META['threshold']:.2f}</div>",
+        unsafe_allow_html=True,
+    )
     st.subheader("Keterbatasan")
     st.markdown(
         "- Hanya membaca teks URL, bukan isi halaman.\n"
@@ -98,7 +102,17 @@ with tab1:
             with st.expander("Detail teknis"):
                 st.write("URL setelah normalisasi (skema `http(s)://` dan `www.` dibuang):")
                 st.code(hasil["url_dinormalisasi"], language=None)
-                st.json({"probabilitas_phishing": round(p, 4), "threshold": round(hasil["threshold"], 4), "model": hasil["model"]})
+                tabel_teknis = pd.DataFrame(
+                    {
+                        "Parameter": ["Probabilitas phishing", "Threshold", "Model"],
+                        "Nilai": [
+                            f"{p:.4f}",
+                            f"{hasil['threshold']:.4f}",
+                            str(hasil["model"]),
+                        ],
+                    }
+                )
+                st.table(tabel_teknis.set_index("Parameter"))
 
 with tab2:
     st.write("Tempel beberapa tautan, **satu per baris** (maksimal 200).")
