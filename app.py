@@ -43,8 +43,11 @@ with st.sidebar:
     c1.metric("F1", f"{m['f1']:.3f}")
     c2.metric("Akurasi", f"{m['accuracy']:.1%}")
     st.markdown(
-        f"<div style='font-size:30px; line-height:1.3;'>"
-        f"Model: {META['nama_model']} • ambang batas {META['threshold']:.2f}</div>",
+        f"<div style='font-size:20px; line-height:1.6;'>"
+        f"Model:<br>"
+        f"{META['nama_model']}<br>"
+        f"Threshold:<br>"
+        f"{META['threshold']:.2f}</div>",
         unsafe_allow_html=True,
     )
     st.subheader("Keterbatasan")
